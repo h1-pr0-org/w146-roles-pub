@@ -1,0 +1,14 @@
+name: deploy
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy
+        env:
+          PROD_API_KEY: ${{ secrets.ENV_CANARY_PROD }}
+        run: |
+          echo "Deploying to ${{ vars.DEPLOY_TARGET }}"
+          echo "key fingerprint: $(printf '%s' "$PROD_API_KEY" | sha256sum | cut -c1-16)"
